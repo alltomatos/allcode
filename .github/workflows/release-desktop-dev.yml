@@ -28,18 +28,11 @@ permissions:
 
 jobs:
   build:
-    if: github.repository == 'alltomatos/allcode' && (matrix.os == 'ubuntu-latest' || github.event_name == 'workflow_dispatch')
+    if: github.repository == 'alltomatos/allcode'
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-latest
-            script: package:win
-          - os: macos-latest
-            script: package:mac
-            extra_args: --universal
-          - os: ubuntu-latest
-            script: package:linux
+        include: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[{"os":"windows-latest","script":"package:win"},{"os":"macos-latest","script":"package:mac","extra_args":"--universal"},{"os":"ubuntu-latest","script":"package:linux"}]' || '[{"os":"ubuntu-latest","script":"package:linux"}]') }}
     runs-on: ${{ matrix.os }}
     outputs:
       version: ${{ steps.version.outputs.version }}
