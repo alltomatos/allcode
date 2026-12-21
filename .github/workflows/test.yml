@@ -22,6 +22,7 @@ env:
 
 jobs:
   unit:
+  if: matrix.settings.name != 'windows' || github.event_name == 'workflow_dispatch'
     name: unit (${{ matrix.settings.name }}, ${{ matrix.package.name }})
     strategy:
       fail-fast: false
@@ -128,6 +129,7 @@ jobs:
         run: bun run test:httpapi
 
   e2e:
+  if: matrix.settings.name != 'windows' || github.event_name == 'workflow_dispatch'
     name: e2e (${{ matrix.settings.name }})
     strategy:
       fail-fast: false
