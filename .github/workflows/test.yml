@@ -22,16 +22,12 @@ env:
 
 jobs:
   unit:
-  if: matrix.settings.name != 'windows' || github.event_name == 'workflow_dispatch'
+  
     name: unit (${{ matrix.settings.name }}, ${{ matrix.package.name }})
     strategy:
       fail-fast: false
       matrix:
-        settings:
-          - name: linux
-            host: ubuntu-latest
-          - name: windows
-            host: windows-latest
+        settings: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[{"name":"linux","host":"ubuntu-latest"},{"name":"windows","host":"windows-latest"}]' || '[{"name":"linux","host":"ubuntu-latest"}]') }}
         # Cada escopo tem seu próprio job: uma suíte lenta (ou travada) deixa de
         # esconder o resultado das outras. O `allcode` roda sozinho e com o maior
         # orçamento porque carrega 1900+ casos com subprocessos e servidores HTTP.
@@ -129,16 +125,12 @@ jobs:
         run: bun run test:httpapi
 
   e2e:
-  if: matrix.settings.name != 'windows' || github.event_name == 'workflow_dispatch'
+  
     name: e2e (${{ matrix.settings.name }})
     strategy:
       fail-fast: false
       matrix:
-        settings:
-          - name: linux
-            host: ubuntu-latest
-          - name: windows
-            host: windows-latest
+        settings: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '[{"name":"linux","host":"ubuntu-latest"},{"name":"windows","host":"windows-latest"}]' || '[{"name":"linux","host":"ubuntu-latest"}]') }}
     runs-on: ${{ matrix.settings.host }}
     env:
       PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/.playwright-browsers
