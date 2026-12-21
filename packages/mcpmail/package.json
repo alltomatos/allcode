@@ -16,7 +16,7 @@
     "imapflow": "1.7.8",
     "mailparser": "3.9.25",
     "nodemailer": "10.0.8",
-    "sanitize-html": "2.17.7",
+    "sanitize-html": "2.18.1",
     "zod": "3.25.76"
   },
   "devDependencies": {
